@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: opportunityhub
+    runtime: node
+    plan: free
+    buildCommand: npm install --prefix backend && npm install --prefix frontend && npm run build --prefix frontend
+    startCommand: node backend/server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: USE_IN_MEMORY_DB
+        value: "true"
+      # Set the real key in the Render dashboard; never commit it.
+      - key: ADMIN_KEY
+        sync: false
+
